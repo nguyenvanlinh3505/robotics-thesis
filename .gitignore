@@ -1,0 +1,24 @@
+*.pdf
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+wandb/
+outputs/
+data/
+thesis/*.aux
+thesis/*.log
+thesis/*.out
+thesis/*.toc
+thesis/*.synctex.gz
+
+# Chua dua code/notebook len repo
+notebooks/
+src/
+thesis/
+papers/
