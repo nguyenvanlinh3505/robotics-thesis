@@ -54,8 +54,10 @@ Với mỗi mô hình: tải được không, chạy inference trên LIBERO đư
 
 ## 5. Tài liệu & chốt đề tài
 
-- [ ] Đọc lại 14 paper đã có, ghi tóm tắt 3–5 dòng mỗi bài vào `docs/`
-- [ ] Bổ sung 5–10 paper về fine-tuning VLA và robustness
+- [x] Tìm, phân loại, tải tài liệu — 84 bài, xem [`docs/papers.md`](docs/papers.md)
+- [ ] Đọc hết các bài ★★★ theo lộ trình 4 tuần trong `docs/papers.md`, đánh dấu cột **Đọc**
+- [ ] Ghi tóm tắt 3–5 dòng cho mỗi bài ★★★ (bài toán, phương pháp, benchmark, kết quả chính, hạn chế)
+- [ ] Ghi lại: SmolVLA đã được đánh giá trên LIBERO chưa, với cấu hình nào → làm baseline
 - [ ] Viết 1 trang: câu hỏi nghiên cứu, giả thuyết, metric, baseline
 - [ ] Chốt tên đề tài (VN + EN)
 - [ ] Viết abstract (~250 từ)

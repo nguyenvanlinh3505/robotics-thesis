@@ -48,6 +48,8 @@ Chú thích: ⚪ chưa bắt đầu · 🟡 đang làm · 🟢 xong · 🔴 bị
 - Nhận danh sách 10 đề tài đề xuất, chọn quan tâm đề tài 1, 2, 3.
 - Quyết định: chỉ dùng mô phỏng; GPU chính là Molab.
 - Khởi tạo repo.
+- Chọn **SmolVLA (Hugging Face)** làm mô hình nghiên cứu chính.
+- Tìm, phân loại và tải 84 bài báo vào `papers/` (9 nhóm) → danh sách tại [`docs/papers.md`](docs/papers.md).
 
 <!-- Mẫu cho tuần mới:
 ### Tuần N (dd/mm – dd/mm)
