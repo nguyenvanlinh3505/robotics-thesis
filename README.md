@@ -27,27 +27,20 @@ Gõ một câu lệnh tiếng Việt và xem cánh tay robot mô phỏng thực 
 Test sentences are not in training but are close paraphrases of training sentences.
 Câu test không có trong dữ liệu train nhưng khá giống câu train.
 
-## Trained models / Các model đã train
+## Model / Model
 
-StarVLA QwenOFT (Qwen3-VL-2B + OFT action head) trained on LIBERO-Goal, seed 0, in the Hugging Face model repo
-`nvlinh1010/thesis-ft` (private for now: ask the owner for read access). Each run folder holds `config.yaml`,
-`dataset_statistics.json` and `final_model/pytorch_model.pt` (~5 GB).
-StarVLA QwenOFT (Qwen3-VL-2B + đầu hành động OFT) train trên LIBERO-Goal, seed 0, trong repo model HF
-`nvlinh1010/thesis-ft` (hiện riêng tư: xin chủ repo quyền đọc).
+The demo model `full_vi_2B_s0` is public on Hugging Face, so no token is needed:
+[`nvlinh1010/starvla-qwen3vl-2b-libero-goal-vi`](https://huggingface.co/nvlinh1010/starvla-qwen3vl-2b-libero-goal-vi)
+(StarVLA QwenOFT = Qwen3-VL-2B + OFT action head, full fine-tune on LIBERO-Goal, seed 0, ~5 GB).
+Model của demo `full_vi_2B_s0` đã công khai trên Hugging Face nên không cần token (StarVLA QwenOFT = Qwen3-VL-2B + đầu
+hành động OFT, fine-tune toàn bộ trên LIBERO-Goal, seed 0, ~5 GB).
 
-| Run / Lần chạy | Recipe / Công thức |
-|---|---|
-| `full_vi_2B_s0` | Full fine-tune, English + Vietnamese augmentation (default in the demo) / Fine-tune toàn bộ, tiếng Anh + tăng cường tiếng Việt (mặc định của demo) |
-| `full_2B_s0` | Full fine-tune, English only (baseline) / Fine-tune toàn bộ, chỉ tiếng Anh (mốc so sánh) |
-| `frozen_llm_2B_s0` | LLM frozen; vision encoder + action head trained / Đóng băng LLM; train phần thị giác + đầu hành động |
-| `lora_2B_s0` | LoRA (r 64) on the LLM; vision + action head trained; merged on download / LoRA trên LLM; tự gộp khi tải |
-
-To load another model, type its run name in the **Run** field of section 2, and in section 3 set the checkpoint to
-`ft_eval/<run>_final/checkpoints/final_pytorch_model.pt` (press Stop, then Start). Example: compare the same Vietnamese
-instruction with `full_2B_s0` and `full_vi_2B_s0`.
-Muốn dùng model khác, gõ tên lần chạy vào ô **Run** ở mục 2, và ở mục 3 đổi checkpoint thành
-`ft_eval/<run>_final/checkpoints/final_pytorch_model.pt` (bấm Tắt rồi Bật lại). Ví dụ so sánh cùng một câu tiếng Việt
-với `full_2B_s0` và `full_vi_2B_s0`.
+Other runs (`full_2B_s0` English only, `frozen_llm_2B_s0`, `lora_2B_s0`) stay in the private repo `nvlinh1010/thesis-ft`;
+with read access, put that repo, the run name and your own token in section 2, and in section 3 set the checkpoint to
+`ft_eval/<run>_final/checkpoints/final_pytorch_model.pt` (Stop, then Start).
+Các lần chạy khác (`full_2B_s0` chỉ tiếng Anh, `frozen_llm_2B_s0`, `lora_2B_s0`) vẫn ở repo riêng tư
+`nvlinh1010/thesis-ft`; nếu có quyền đọc, điền repo đó, tên lần chạy và token của bạn ở mục 2, và ở mục 3 đổi checkpoint
+thành `ft_eval/<run>_final/checkpoints/final_pytorch_model.pt` (Tắt rồi Bật lại).
 
 ## Run the demo / Chạy demo
 
@@ -59,10 +52,8 @@ NVIDIA GPU, `uv` and `marimo`. Cần GPU: sandbox GPU trên molab (đã thử RT
 2. **Compute** → GPU → **Apply and restart**, then run all cells. / Chọn GPU rồi chạy tất cả các ô.
 3. Press **1 Setup**; wait for `SETUP_STARVLA_EVAL_OK` in the Monitor (~25 min, once per sandbox).
    Bấm **1 Setup**; chờ `SETUP_STARVLA_EVAL_OK` ở mục Theo dõi (~25 phút, một lần mỗi sandbox).
-4. Section 2: type **your own** Hugging Face token (only while the repo is private), press **2 Download model**, wait
-   for `CKPT=` (~3 min). Never paste a token in a chat, a commit or a code cell.
-   Mục 2: gõ token Hugging Face **của bạn** (chỉ khi repo còn riêng tư), bấm **2 Download model**, chờ `CKPT=`. Không
-   bao giờ dán token vào chat, commit hay ô code.
+4. Section 2: keep the defaults, press **2 Download model**, wait for `CKPT=` (~3 min). No token needed.
+   Mục 2: giữ nguyên mặc định, bấm **2 Download model**, chờ `CKPT=` (~3 phút). Không cần token.
 5. Section 3: press **3 Start demo** (~2-3 min until `ready`), type an instruction, pick a scene, press
    **▶ Run / Chạy**. **Show last video** replays the last episode.
    Mục 3: bấm **3 Start demo** (~2-3 phút đến khi `ready`), gõ lệnh, chọn cảnh, bấm **▶ Run / Chạy**. **Xem video lần

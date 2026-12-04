@@ -2751,10 +2751,10 @@ def _(mo):
         r"""
     ## 2. Model / Tải model
 
-    Downloads `<run>/config.yaml`, `dataset_statistics.json` and the final weights from the HF repo below. The token
-    is only needed while the repo is private; it is passed to the job through the environment and never printed.
-    Tải `config.yaml`, `dataset_statistics.json` và trọng số cuối từ repo HF bên dưới. Chỉ cần token khi repo còn
-    riêng tư; token truyền vào job qua biến môi trường và không bao giờ được in ra.
+    Downloads `<run>/config.yaml`, `dataset_statistics.json` and the final weights (~5 GB) from the public HF repo
+    below; no token needed. A token is only for a private repo; it goes to the job through the environment, never printed.
+    Tải `config.yaml`, `dataset_statistics.json` và trọng số cuối (~5 GB) từ repo HF công khai bên dưới; không cần token.
+    Token chỉ dùng cho repo riêng tư; truyền vào job qua biến môi trường và không bao giờ được in ra.
     """
     )
     return
@@ -2762,7 +2762,7 @@ def _(mo):
 
 @app.cell
 def _(mo):
-    m_repo = mo.ui.text(value="nvlinh1010/thesis-ft", label="HF model repo", full_width=True)
+    m_repo = mo.ui.text(value="nvlinh1010/starvla-qwen3vl-2b-libero-goal-vi", label="HF model repo", full_width=True)
     m_run = mo.ui.text(value="full_vi_2B_s0", label="Run / Lần chạy")
     m_token = mo.ui.text(kind="password", label="HF token (only for a private repo / chỉ khi repo riêng tư)",
                          full_width=True)
